@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: If you use this result, please cite this repository and the paper it follows.
+title: "A small point set without an exact cover by unit disks"
+type: dataset
+authors:
+  - name: BIOS x Delirium Research Lab
+date-released: 2026-12-23
+version: "1.0"
+url: https://github.com/BIOSxDELIRIUM/exact-cover-unit-disks
+license: MIT
+keywords: [discrete-geometry, unit-disks, exact-cover]
+references:
+  - type: article
+    doi: 10.48550/arXiv.2612.13642
+    title: "Improved Bounds for Two Unit Disk Covering Problems"
+    authors:
+      - family-names: Bundo
+        given-names: Shuya
+      - family-names: Nakai
+        given-names: Takuto

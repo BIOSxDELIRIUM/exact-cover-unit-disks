@@ -1,0 +1,16 @@
+name: verify
+on: [push, workflow_dispatch]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy scipy
+      - name: the points have no exact cover
+        run: python3 verify_cover.py points.txt | tee out.txt; grep -q "NO exact cover" out.txt
+      - name: 138 is best inside the 10 x 17 array
+        run: python3 verify_array.py array_10x17_certificate.txt | tee out.txt; grep -q "smallest set meeting all of them: 138" out.txt
+      - name: negative control, one point removed must have a cover
+        run: head -n -1 points.txt > fewer.txt; python3 verify_cover.py fewer.txt | tee out.txt; grep -q "EXACT COVER found" out.txt
